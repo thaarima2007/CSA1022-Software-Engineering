@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopFlow – E-Commerce Mobile Prototype</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f8;font-family:Inter,Arial,sans-serif;color:#18243a;display:flex;justify-content:center;min-height:100vh;padding:24px}
+.phone{width:390px;max-width:100%;min-height:780px;background:#fff;border:10px solid #17233b;border-radius:38px;overflow:hidden;box-shadow:0 18px 50px #17233b30;position:relative}
+.status{height:28px;padding:7px 20px 0;font-size:11px;font-weight:700;display:flex;justify-content:space-between}
+header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:22px;font-weight:850;color:#2458d3}.logo span{color:#ff9d37}
+.small{font-size:12px;color:#74809a}.avatar{width:36px;height:36px;border-radius:50%;background:#e8efff;display:grid;place-items:center;font-weight:700;color:#2458d3}
+main{padding:0 20px 90px}.search{background:#f2f5fa;border-radius:13px;padding:13px;color:#8b95a8;font-size:13px;margin:8px 0 17px}
+.banner{background:linear-gradient(120deg,#244fc1,#5688f0);color:white;border-radius:18px;padding:20px;min-height:142px;position:relative;overflow:hidden}
+.banner:after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:#ffffff20;right:-25px;top:10px}
+.banner h2{font-size:21px;margin:0 0 7px;max-width:190px}.banner p{font-size:12px;margin:0 0 15px;color:#e5edff}.pill{border:0;background:#fff;color:#2458d3;border-radius:9px;padding:9px 14px;font-weight:700;font-size:12px;cursor:pointer}
+.section{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.section h3{font-size:16px;margin:0}.link{color:#2458d3;font-size:12px;font-weight:700;cursor:pointer}
+.cats{display:flex;gap:10px;overflow:auto}.cat{min-width:65px;text-align:center;font-size:11px;color:#526078}.cat i{display:grid;place-items:center;background:#f0f4ff;border-radius:14px;width:52px;height:48px;font-style:normal;font-size:22px;margin:0 auto 6px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px}.product{background:#f7f8fb;border-radius:15px;padding:10px;cursor:pointer}.photo{height:112px;border-radius:11px;display:grid;place-items:center;font-size:54px;background:linear-gradient(145deg,#e5ecff,#f5f7fc)}.product b{display:block;font-size:12px;margin-top:9px}.price{font-weight:800;color:#2458d3;font-size:13px;margin-top:5px}.rating{font-size:10px;color:#e99b25;margin-top:4px}
+nav{position:absolute;bottom:0;left:0;right:0;background:white;border-top:1px solid #edf0f5;display:flex;justify-content:space-around;padding:12px 5px 15px}.navitem{text-align:center;color:#929bad;font-size:10px;cursor:pointer}.navitem strong{display:block;font-size:18px;margin-bottom:3px}.active{color:#2458d3}
+.back{border:0;background:#f1f4fa;border-radius:10px;padding:9px 12px;cursor:pointer;color:#31405b;font-weight:700}
+.detailphoto{height:245px;background:linear-gradient(145deg,#e4ebff,#f8f9fc);border-radius:18px;display:grid;place-items:center;font-size:100px;margin:14px 0}
+h1{font-size:22px;margin:12px 0 5px}.desc{font-size:13px;line-height:1.55;color:#74809a}.pricebig{font-size:23px;font-weight:850;color:#2458d3;margin:14px 0}
+.btn{width:100%;border:0;background:#2458d3;color:white;border-radius:13px;padding:15px;font-size:14px;font-weight:750;margin-top:10px;cursor:pointer}.btn.secondary{background:#edf2ff;color:#2458d3}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.cartitem{display:flex;gap:12px;background:#f7f8fb;padding:12px;border-radius:14px;margin:12px 0}.mini{width:70px;height:70px;border-radius:10px;background:#e6edff;display:grid;place-items:center;font-size:34px}.qty{display:flex;align-items:center;gap:12px;margin-top:8px}.qty button{border:0;border-radius:7px;background:#e8eeff;color:#2458d3;width:25px;height:25px;font-weight:bold}
+.field{margin:14px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;border:1px solid #dfe5ef;border-radius:11px;padding:13px;font-size:13px;background:#fff}
+.summary{background:#f7f8fb;border-radius:14px;padding:15px;margin-top:18px}.sumrow{display:flex;justify-content:space-between;font-size:13px;margin:9px 0;color:#68758b}.total{border-top:1px solid #e0e5ee;padding-top:12px;font-weight:850;color:#18243a}
+.success{text-align:center;padding-top:85px}.check{margin:auto;width:86px;height:86px;border-radius:50%;background:#e5f8ee;color:#1b9b61;display:grid;place-items:center;font-size:45px}.success h1{margin-top:25px}.hidden{display:none}
+</style></head>
+<body><div class="phone">
+<div class="status"><span>9:41</span><span>● ● ●  ▰</span></div>
+<header><div class="logo">shop<span>flow.</span></div><div class="avatar">T</div></header>
+<main id="home">
+<div class="search">⌕ &nbsp; Search products, brands and more</div>
+<div class="banner"><h2>Discover your next favourite</h2><p>Fresh picks and everyday essentials.</p><button class="pill" onclick="show('listing')">Explore now</button></div>
+<div class="section"><h3>Categories</h3><span class="link">See all</span></div>
+<div class="cats"><div class="cat"><i>🎧</i>Electronics</div><div class="cat"><i>👟</i>Fashion</div><div class="cat"><i>⌚</i>Accessories</div><div class="cat"><i>🏠</i>Home</div><div class="cat"><i>📚</i>Books</div></div>
+<div class="section"><h3>Featured products</h3><span class="link" onclick="show('listing')">View all</span></div>
+<div class="products">
+<div class="product" onclick="detail('Headphones','🎧','₹1,499','Wireless sound with comfortable all-day fit.')"><div class="photo">🎧</div><b>Wireless Headphones</b><div class="price">₹1,499</div><div class="rating">★★★★★ 4.8</div></div>
+<div class="product" onclick="detail('Smart Watch','⌚','₹2,299','Track your day with a bright display and smart features.')"><div class="photo">⌚</div><b>Smart Watch</b><div class="price">₹2,299</div><div class="rating">★★★★☆ 4.6</div></div>
+<div class="product" onclick="detail('Everyday Sneakers','👟','₹1,899','Lightweight everyday sneakers with a clean design.')"><div class="photo">👟</div><b>Everyday Sneakers</b><div class="price">₹1,899</div><div class="rating">★★★★★ 4.7</div></div>
+<div class="product" onclick="detail('Travel Backpack','🎒','₹999','A practical backpack for study, work and travel.')"><div class="photo">🎒</div><b>Travel Backpack</b><div class="price">₹999</div><div class="rating">★★★★☆ 4.5</div></div>
+</div></main>
+<main id="listing" class="hidden"><button class="back" onclick="show('home')">← Back</button><div class="section"><h3>All products</h3><span class="small">4 items</span></div><div class="products">
+<div class="product" onclick="detail('Headphones','🎧','₹1,499','Wireless sound with comfortable all-day fit.')"><div class="photo">🎧</div><b>Wireless Headphones</b><div class="price">₹1,499</div><div class="rating">★★★★★ 4.8</div></div>
+<div class="product" onclick="detail('Smart Watch','⌚','₹2,299','Track your day with a bright display and smart features.')"><div class="photo">⌚</div><b>Smart Watch</b><div class="price">₹2,299</div><div class="rating">★★★★☆ 4.6</div></div>
+<div class="product" onclick="detail('Everyday Sneakers','👟','₹1,899','Lightweight everyday sneakers with a clean design.')"><div class="photo">👟</div><b>Everyday Sneakers</b><div class="price">₹1,899</div><div class="rating">★★★★★ 4.7</div></div>
+<div class="product" onclick="detail('Travel Backpack','🎒','₹999','A practical backpack for study, work and travel.')"><div class="photo">🎒</div><b>Travel Backpack</b><div class="price">₹999</div><div class="rating">★★★★☆ 4.5</div></div></div></main>
+<main id="detail" class="hidden"><button class="back" onclick="show('listing')">← Back</button><div class="detailphoto" id="dicon">🎧</div><div class="row"><div><h1 id="dname">Wireless Headphones</h1><div class="rating">★★★★★ &nbsp; 4.8 customer rating</div></div><span>♡</span></div><div class="pricebig" id="dprice">₹1,499</div><p class="desc" id="ddesc"></p><p class="desc">• Quality checked product<br>• Easy returns available<br>• Secure checkout</p><button class="btn" onclick="addCart()">Add to Cart</button><button class="btn secondary" onclick="show('checkout')">Buy Now</button></main>
+<main id="cart" class="hidden"><button class="back" onclick="show('home')">← Continue shopping</button><h1>Shopping Cart</h1><div class="cartitem"><div class="mini" id="cicon">🎧</div><div style="flex:1"><b id="cname">Wireless Headphones</b><div class="price" id="cprice">₹1,499</div><div class="qty"><button onclick="changeQty(-1)">−</button><span id="qty">1</span><button onclick="changeQty(1)">+</button></div></div></div><div class="summary"><div class="sumrow"><span>Subtotal</span><b id="subtotal">₹1,499</b></div><div class="sumrow"><span>Delivery</span><b>FREE</b></div><div class="sumrow total"><span>Total</span><b id="carttotal">₹1,499</b></div></div><button class="btn" onclick="show('checkout')">Proceed to Checkout</button></main>
+<main id="checkout" class="hidden"><button class="back" onclick="show('cart')">← Back to cart</button><h1>Checkout</h1><p class="desc">Enter your delivery details to review your order.</p><div class="field"><label>Full name</label><input placeholder="Your name"></div><div class="field"><label>Delivery address</label><input placeholder="House no., street, city"></div><div class="field"><label>Phone number</label><input placeholder="10-digit mobile number"></div><div class="field"><label>Payment method</label><select><option>Cash on Delivery</option><option>UPI (demo)</option><option>Credit / Debit Card (demo)</option></select></div><div class="summary"><b>Order summary</b><div class="sumrow"><span id="checkoutitem">Wireless Headphones × 1</span><b id="checkoutprice">₹1,499</b></div><div class="sumrow total"><span>Total</span><b id="checkouttotal">₹1,499</b></div></div><button class="btn" onclick="placeOrder()">Place Order</button></main>
+<main id="confirmation" class="hidden success"><div class="check">✓</div><h1>Order confirmed!</h1><p class="desc">Thank you for shopping with ShopFlow.</p><div class="summary"><b>Order ID: SF-2026-1048</b><p class="desc">Estimated delivery: 3–5 business days</p></div><button class="btn" onclick="show('home')">Continue Shopping</button></main>
+<nav><div class="navitem active" onclick="show('home')"><strong>⌂</strong>Home</div><div class="navitem" onclick="show('listing')"><strong>▦</strong>Explore</div><div class="navitem" onclick="show('cart')"><strong>🛒</strong>Cart</div><div class="navitem" onclick="show('checkout')"><strong>♙</strong>Account</div></nav>
+</div>
+<script>
+let product={name:'Wireless Headphones',icon:'🎧',price:1499,desc:'Wireless sound with comfortable all-day fit.'},qty=1;
+function show(id){document.querySelectorAll('main').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='cart'||id==='checkout')updateCart();document.querySelectorAll('.navitem').forEach(x=>x.classList.remove('active'))}
+function detail(name,icon,price,desc){product={name,icon,price:parseInt(price.replace(/[₹,]/g,'')),desc};document.getElementById('dname').textContent=name;document.getElementById('dicon').textContent=icon;document.getElementById('dprice').textContent=price;document.getElementById('ddesc').textContent=desc;show('detail')}
+function addCart(){qty=1;updateCart();show('cart')}
+function changeQty(n){qty=Math.max(1,qty+n);updateCart()}
+function money(n){return '₹'+n.toLocaleString('en-IN')}
+function updateCart(){document.getElementById('cicon').textContent=product.icon;document.getElementById('cname').textContent=product.name;document.getElementById('cprice').textContent=money(product.price);document.getElementById('qty').textContent=qty;document.getElementById('subtotal').textContent=money(product.price*qty);document.getElementById('carttotal').textContent=money(product.price*qty);document.getElementById('checkoutitem').textContent=product.name+' × '+qty;document.getElementById('checkoutprice').textContent=money(product.price*qty);document.getElementById('checkouttotal').textContent=money(product.price*qty)}
+function placeOrder(){show('confirmation')}
+</script></body></html>
